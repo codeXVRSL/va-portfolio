@@ -1,0 +1,50 @@
+name: Build UimNotifier APK
+
+on:
+  push:
+    branches: [ "claude/thus-apk-generation-ki7w1u" ]
+    paths:
+      - "UimNotifier/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build debug APK
+        working-directory: UimNotifier
+        run: gradle assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UimNotifier-debug-apk
+          path: UimNotifier/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Commit APK back to branch
+        if: github.ref_type == 'branch'
+        run: |
+          mkdir -p UimNotifier/apk
+          cp UimNotifier/app/build/outputs/apk/debug/app-debug.apk UimNotifier/apk/UimNotifier-debug.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add UimNotifier/apk/UimNotifier-debug.apk
+          git commit -m "ci: add built UimNotifier debug APK [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UIM Notifier</string>
+    <string name="widget_description">Shows your UIM run timers, death pile countdown, and star reminders.</string>
+</resources>
