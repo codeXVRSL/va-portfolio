@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Shell from './components/Shell';
@@ -40,6 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <Shell>{children}</Shell>
+        {/* AI chat assistant (handled platform). If the platform is offline
+            the bubble simply doesn't render — no impact on the site. */}
+        <Script
+          src="https://premier-lucas-truck-beginning.trycloudflare.com/widget.js"
+          data-agent="0ee10f9c-dd54-408b-ac4d-8073097254b0"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );
